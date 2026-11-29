@@ -4,6 +4,26 @@
 
 alter table public.notes_nodes add column if not exists is_important boolean not null default false;
 
+insert into public.notes_sections
+  (id, slug, title, description, icon, sort_order, is_published)
+values
+  (
+    'c13396cf-d952-441a-8dae-09298471641d',
+    'dsa-patterns',
+    'DSA Patterns',
+    'A pattern-by-pattern map of data structures and algorithms: arrays, pointers, dynamic programming, graphs and more.',
+    'brain',
+    1,
+    true
+  )
+on conflict (id) do update set
+  slug = excluded.slug,
+  title = excluded.title,
+  description = excluded.description,
+  icon = excluded.icon,
+  sort_order = excluded.sort_order,
+  is_published = excluded.is_published;
+
 create temporary table dsa_complete_desired (  level integer not null,  category_title text not null,  pattern_title text,  title text not null,  sort_order integer not null) on commit drop;
 
 insert into dsa_complete_desired (level, category_title, pattern_title, title, sort_order) values
