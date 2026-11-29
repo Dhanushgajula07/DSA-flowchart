@@ -790,7 +790,7 @@ begin
         insert into public.notes_nodes
           (section_id, parent_id, title, content, media, sort_order, is_published, is_important)
         values
-          (v_section_id, v_pattern_id, v_desired.title, '', '[]'::jsonb, v_desired.sort_order, false, false);
+          (v_section_id, v_pattern_id, v_desired.title, '', '[]'::jsonb, v_desired.sort_order, true, false);
       else
         update public.notes_nodes set sort_order = v_desired.sort_order
         where id = v_existing_id;
@@ -799,6 +799,14 @@ begin
   end loop;
 end;
 $$;
+
+-- Ensure every sub-pattern and pattern leaf is visible. Root categories remain unaffected.
+update public.notes_nodes n
+set is_published = true
+where n.section_id = (
+  select id from public.notes_sections where slug = 'dsa-patterns'
+)
+and n.parent_id is not null;
 
 -- Remove only placeholder educational text added by earlier migration; do not alter real content.
 update public.notes_nodes n
