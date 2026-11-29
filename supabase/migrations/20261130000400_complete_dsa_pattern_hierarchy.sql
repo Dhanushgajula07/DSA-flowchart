@@ -712,7 +712,7 @@ begin
   select id into v_section_id from public.notes_sections where slug = 'dsa-patterns';
   if v_section_id is null then
     raise exception 'DSA Patterns section not found';
-  end;
+  end if;
 
   for v_desired in
     select * from dsa_complete_desired order by level, sort_order, title
@@ -740,7 +740,7 @@ begin
       else
         update public.notes_nodes set sort_order = v_desired.sort_order
         where id = v_category_id;
-      end;
+      end if;
 
     elsif v_desired.level = 2 then
       select n.id into v_category_id
@@ -765,7 +765,7 @@ begin
         v_pattern_id := v_existing_id;
         update public.notes_nodes set sort_order = v_desired.sort_order
         where id = v_pattern_id;
-      end;
+      end if;
 
     else
       select n.id into v_category_id
@@ -794,8 +794,8 @@ begin
       else
         update public.notes_nodes set sort_order = v_desired.sort_order
         where id = v_existing_id;
-      end;
-    end;
+      end if;
+    end if;
   end loop;
 end;
 $$;
