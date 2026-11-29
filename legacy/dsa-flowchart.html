@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Patterns Flowchart</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  ul.tree, ul.tree ul {
+    list-style-type: none;
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  ul.tree ul {
+    display: none;
+  }
+
+  li {
+    margin: 5px 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  li.expandable::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 5px;
+    transform: rotate(0deg);
+    transition: transform 0.3s;
+    color: #3498db;
+  }
+
+  li.expanded::before {
+    transform: rotate(90deg);
+  }
+
+  li:hover {
+    background-color: #e1ecf4;
+  }
+
+  li ul li {
+    cursor: default;
+    background-color: #f0f4f8;
+    margin-left: 15px;
+  }
+
+  li ul li:hover {
+    background-color: #dceaf5;
+  }
+</style>
+</head>
+<body>
+<h1>🧠 DSA Patterns Flowchart</h1>
+
+<ul class="tree">
+
+  <!-- Two Pointers -->
+  <li class="expandable">Two Pointers
+    <ul>
+      <li class="expandable">Based on Starting Positions
+        <ul>
+          <li>Both Pointers Starting from Same Point</li>
+          <li>Both Pointers Starting from Different Points</li>
+          <li>One Pointer from Start, One from End</li>
+          <li>Two Pointers from Two Different Arrays</li>
+          <li>Fast & Slow Pointer (Cycle Detection)</li>
+        </ul>
+      </li>
+      <li class="expandable">Based on Use-Case
+        <ul>
+          <li>Pair Sum (Sorted Two Sum)</li>
+          <li>Remove Duplicates / Compress Array</li>
+          <li>Merge Two Sorted Arrays</li>
+          <li>Partitioning Arrays (Sort Colors, Move Zeroes)</li>
+          <li>Reverse / Palindrome Check</li>
+          <li>Container With Most Water</li>
+          <li>Min Subarray with Condition</li>
+        </ul>
+      </li>
+      <li class="expandable">Implementation Sub-Variants
+        <ul>
+          <li>Using Arrays</li>
+          <li>Using Strings</li>
+          <li>Using Linked Lists</li>
+          <li>Using HashMap (for paired element tracking)</li>
+          <li>Using Sorting + Two Pointers</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Prefix Sum -->
+  <li class="expandable">Prefix Sum
+    <ul>
+      <li>Prefix Array (1D)</li>
+      <li>Prefix Matrix (2D)</li>
+      <li>HashMap + Prefix Sum (subarray sum = k)</li>
+      <li>Difference Array / Range Update</li>
+      <li>Running Sum / Cumulative Sum</li>
+    </ul>
+  </li>
+
+  <!-- Line Sweep -->
+  <li class="expandable">Line Sweep
+    <ul>
+      <li>Events Sorting (Start/End Points)</li>
+      <li>Active Interval Counting</li>
+      <li>Overlap Detection</li>
+    </ul>
+  </li>
+
+  <!-- Matrix -->
+  <li class="expandable">Matrix
+    <ul>
+      <li>Transformation & Modification</li>
+      <li>Pattern & Validity Checks</li>
+      <li>Traversal & Summation</li>
+      <li>Prefix Sum on Matrix (2D)</li>
+    </ul>
+  </li>
+
+  <!-- Hashing -->
+  <li class="expandable">Hashing
+    <ul>
+      <li>Using HashMap (Key-Value)</li>
+      <li>Using HashSet (Frequency / Uniqueness)</li>
+      <li>Using Arrays (for limited range)</li>
+      <li>Hashing + Prefix Sum</li>
+      <li>Hashing + Sliding Window</li>
+      <li>Hashing + Sorting (Counting Problems)</li>
+    </ul>
+  </li>
+
+  <!-- Sliding Window -->
+  <li class="expandable">Sliding Window
+    <ul>
+      <li>Fixed Size Sliding Window</li>
+      <li>Dynamic Size Sliding Window</li>
+      <li>Atmost K</li>
+      <li>Atleast K</li>
+      <li>Exactly K</li>
+      <li>Number of Valid Windows</li>
+      <li class="expandable">Window Movement Types
+        <ul>
+          <li>Expand and Shrink Pattern</li>
+          <li>Shrink until Condition Met</li>
+          <li>Expand while Valid</li>
+        </ul>
+      </li>
+      <li class="expandable">Implementation Sub-Variants
+        <ul>
+          <li>Using Array / Index Tracking</li>
+          <li>Using HashMap (Character Frequency)</li>
+          <li>Using HashSet (Distinct Elements)</li>
+          <li>Using Deque (Monotonic Window)</li>
+          <li>Using Priority Queue (Max/Min Sliding Window)</li>
+          <li>Using Prefix Sum + Window</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Linked List -->
+  <li class="expandable">Linked List
+    <ul>
+      <li>Iterative & Recursive Traversal</li>
+      <li>Slow & Fast Pointers</li>
+      <li>Reversal Patterns</li>
+      <li>Merge / Split / Detect Cycle</li>
+      <li>Design Pattern (LRU Cache, Browser History)</li>
+    </ul>
+  </li>
+
+  <!-- Stack -->
+  <li class="expandable">Stack
+    <ul>
+      <li>Parentheses Problem</li>
+      <li>Monotonic Stack</li>
+      <li>Next Greater / Smaller Element</li>
+      <li>Histogram / Stock Span</li>
+      <li>Stack of Pairs / Custom Objects</li>
+      <li>Prefix / Postfix Expression Evaluation</li>
+      <li>Stack + Queue Combo</li>
+    </ul>
+  </li>
+
+  <!-- Queue -->
+  <li class="expandable">Queue
+    <ul>
+      <li>Simple Queue (Array / LinkedList)</li>
+      <li>Deque (Monotonic)</li>
+      <li>Queue + Stack (for BFS)</li>
+      <li>Circular Queue</li>
+      <li>Priority Queue</li>
+      <li>Two-Queue Patterns</li>
+    </ul>
+  </li>
+
+  <!-- Binary Search -->
+  <li class="expandable">Binary Search
+    <ul>
+      <li>Introductory Problems</li>
+      <li>Upper / Lower Bound</li>
+      <li>Search on Matrix</li>
+      <li>Binary Search on Answer (Min/Max)</li>
+      <li>Binary Search on Rotated Array</li>
+      <li>Binary Search + Predicate Function</li>
+      <li class="expandable">Implementation Sub-Variants
+        <ul>
+          <li>Using Arrays</li>
+          <li>Using Functions (predicate check)</li>
+          <li>Using Real Numbers (Precision Search)</li>
+          <li>Using DP / Parametric Search</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Bit Manipulation -->
+  <li class="expandable">Bit Manipulation
+    <ul>
+      <li>Basic Bit Concepts</li>
+      <li>XOR, OR, AND</li>
+      <li>Subset Generation using Bitmask</li>
+      <li>Bit Counting (Brian Kernighan)</li>
+      <li>Using Bitmask in DP / Graphs</li>
+    </ul>
+  </li>
+
+  <!-- Recursion & Backtracking -->
+  <li class="expandable">Recursion & Backtracking
+    <ul>
+      <li>Recursion Problems</li>
+      <li>Permutations / Combinations / Subsets</li>
+      <li>N-Queens / Sudoku / Maze Path</li>
+      <li>Path on Grid Problems</li>
+      <li>With Memoization (Hybrid DP)</li>
+      <li>Constraint-Based Search</li>
+    </ul>
+  </li>
+
+  <!-- Binary Tree -->
+  <li class="expandable">Binary Tree
+    <ul>
+      <li>Traversals (In/Pre/Post/Level)</li>
+      <li>Understanding Recursion Tree</li>
+      <li class="expandable">Path Types
+        <ul>
+          <li>Root → Leaf</li>
+          <li>Root → Node</li>
+          <li>Node → Node</li>
+          <li>Any Node → Any Node</li>
+        </ul>
+      </li>
+      <li>Properties (Height, Diameter, Balance)</li>
+      <li>Construction (Pre+In, In+Post)</li>
+      <li>Two Tree Validation (Is Same, Symmetric)</li>
+      <li>N-ary Tree Problems</li>
+    </ul>
+  </li>
+
+  <!-- Binary Search Tree -->
+  <li class="expandable">Binary Search Tree
+    <ul>
+      <li>Insertion / Deletion / Search</li>
+      <li>Validation (isBST)</li>
+      <li>Conversions (Sorted Array ↔ BST)</li>
+      <li>Successor / Predecessor Problems</li>
+      <li>Range Queries (Kth Smallest / Largest)</li>
+      <li>BST + Recursion + Path Problems</li>
+    </ul>
+  </li>
+
+  <!-- Heap -->
+  <li class="expandable">Heap (Priority Queue)
+    <ul>
+      <li>Min-Heap / Max-Heap</li>
+      <li>Kth Pattern Problems</li>
+      <li>Minimize Operations</li>
+      <li>Merge K Sorted Lists</li>
+      <li>Two Heap Pattern (Median Maintenance)</li>
+    </ul>
+  </li>
+
+  <!-- Tries -->
+  <li class="expandable">Tries
+    <ul>
+      <li>Basic Trie (Insert / Search)</li>
+      <li>Trie + Bit Manipulation (Max XOR Pair)</li>
+      <li>Trie + Recursion</li>
+      <li>Trie + String Matching</li>
+      <li>Trie + File System Design</li>
+    </ul>
+  </li>
+
+  <!-- Greedy -->
+  <li class="expandable">Greedy
+    <ul>
+      <li>Interval Scheduling</li>
+      <li>Huffman Encoding</li>
+      <li>Job Sequencing</li>
+      <li>Minimum Platforms / Coin Change</li>
+      <li>Greedy + Sorting / Heap Combo</li>
+    </ul>
+  </li>
+
+  <!-- Dynamic Programming Level 1 -->
+  <li class="expandable">Dynamic Programming (Level 1)
+    <ul>
+      <li>1D DP (Fibonacci, Climbing Stairs, House Robber)</li>
+      <li>2D DP (Grid Path, Min Path Sum, Obstacles)</li>
+      <li>DP on Subsequences (Knapsack, Partition Sum, Subset Sum)</li>
+      <li>DP on Strings (LCS, Edit Distance, Palindromes)</li>
+      <li>DP on LIS (LIS, Divisible Subset, Envelopes)</li>
+      <li>DP on Stocks (Buy/Sell Variants, Fee, Cooldown)</li>
+      <li>MCM / Partition DP (Matrix Chain, Burst Balloons, Pal Partition)</li>
+      <li>DP on Squares / Geometry (Maximal Square, Perfect Squares)</li>
+      <li>Misc DP (Bitmask, Probability, Game Theory Intro)</li>
+    </ul>
+  </li>
+
+  <!-- Graphs -->
+  <li class="expandable">Graphs
+    <ul>
+      <li>DFS / BFS</li>
+      <li>Cycle Detection (Directed / Undirected)</li>
+      <li>Topological Sort</li>
+      <li>Flood Fill / Connected Components</li>
+      <li>Multi-Source BFS</li>
+      <li>Shortest Path (Dijkstra, Bellman-Ford, Floyd-Warshall)</li>
+      <li>Travelling Salesman (TSP Bitmask DP)</li>
+      <li>DSU / MST (Kruskal / Prim)</li>
+      <li>Articulation Points / Bridges</li>
+      <li>Strongly Connected Components (Kosaraju / Tarjan)</li>
+      <li>Critical Connections in Network</li>
+    </ul>
+  </li>
+
+  <!-- Combinatorics & Geometry -->
+  <li class="expandable">Combinatorics & Geometry
+    <ul>
+      <li>Line / Rectangle / Circle</li>
+      <li>Counting Problems</li>
+      <li>Inclusion-Exclusion Principle</li>
+    </ul>
+  </li>
+
+  <!-- Game Theory -->
+  <li class="expandable">Game Theory
+    <ul>
+      <li>Grundy Numbers</li>
+      <li>Nim Game</li>
+      <li>Minimax Pattern</li>
+      <li>DP + Game Hybrid Problems</li>
+    </ul>
+  </li>
+
+  <!-- Dynamic Programming Level 2 -->
+  <li class="expandable">Dynamic Programming (Level 2)
+    <ul>
+      <li>DP with Bitmask (TSP, Assignments)</li>
+      <li>Digit DP (Count Numbers with Constraints)</li>
+      <li>DP on Trees (Subtree DP)</li>
+      <li>DP with Math (Combinatorial / Modular)</li>
+      <li>DP with Probability / Expectation</li>
+    </ul>
+  </li>
+
+  <!-- String Matching Algorithms -->
+  <li class="expandable">String Matching Algorithms
+    <ul>
+      <li>KMP</li>
+      <li>Rabin-Karp</li>
+      <li>Z Algorithm</li>
+      <li>Rolling Hash</li>
+      <li>Suffix Array / Suffix Automaton</li>
+    </ul>
+  </li>
+
+  <!-- Advanced Algorithms -->
+  <li class="expandable">Advanced Algorithms
+    <ul>
+      <li>AVL Trees / Balanced BST</li>
+      <li>Fenwick Tree (Binary Indexed Tree)</li>
+      <li>Segment Tree</li>
+      <li>Sparse Table</li>
+      <li>RMQ (Range Query Family)</li>
+      <li>Mo’s Algorithm</li>
+    </ul>
+  </li>
+
+</ul>
+
+<script>
+  document.querySelectorAll('.tree li.expandable').forEach(function(li){
+    li.addEventListener('click', function(e){
+      e.stopPropagation();
+      let childUl = this.querySelector('ul');
+      if(childUl){
+        if(childUl.style.display === 'block'){
+          childUl.style.display = 'none';
+          this.classList.remove('expanded');
+        } else {
+          childUl.style.display = 'block';
+          this.classList.add('expanded');
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
