@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <polygon points="60,200 60,20 230,110" fill="#C2410C"/>
+  <polygon points="452,200 452,20 282,110" fill="#C2410C"/>
+  <polygon points="100,170 100,80 180,125" fill="#F99D6B"/>
+  <polygon points="412,170 412,80 332,125" fill="#F99D6B"/>
+  <rect x="0" y="90" width="512" height="422" rx="130" fill="#C2410C"/>
+  <text x="256" y="400" font-family="Arial, Helvetica, sans-serif" font-size="210" font-weight="700" fill="#F3ECE6" text-anchor="middle">DG</text>
+</svg>
