@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
-  ArrowLeft, ArrowRight, ArrowDown, ArrowUp, BookOpen, Boxes, Brain, CheckCircle2, Circle, Code2, Coffee, Database, Edit3,
-  Layers, Leaf, ListTree, Network, Plus, Search, Server, Star, Trash2, X, ChevronRight,
+  ArrowLeft, ArrowRight, BookOpen, Boxes, Brain, CheckCircle2, Circle, Code2, Coffee, Database, Edit3,
+  Layers, Leaf, ListTree, Network, Plus, Search, Server, Trash2, X, ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import {
@@ -79,41 +79,6 @@ const HubIndex = ({ isAdmin }: { isAdmin: boolean }) => {
     else { toast.success('Section created'); navigate(`/notes/${slug}`); }
   };
 
-  const moveSection = async (section: NoteSection, dir: -1 | 1) => {
-    const i = sections.findIndex((s) => s.id === section.id);
-    const other = sections[i + dir];
-    if (!other) return;
-
-    const reordered = [...sections];
-    [reordered[i], reordered[i + dir]] = [reordered[i + dir], reordered[i]];
-    const results = await Promise.all(reordered.map((s, idx) =>
-      notesDb.from('notes_sections').update({ sort_order: idx + 1 }).eq('id', s.id)
-    ));
-    if (results.some((r) => r.error)) { toast.error('Could not reorder sections'); return; }
-    toast.success('Section moved');
-    load();
-  };
-
-  const [draggedSectionId, setDraggedSectionId] = useState<string | null>(null);
-
-  const dropSection = async (targetId: string) => {
-    if (!draggedSectionId || draggedSectionId === targetId) return;
-    const from = sections.findIndex((s) => s.id === draggedSectionId);
-    const to = sections.findIndex((s) => s.id === targetId);
-    if (from < 0 || to < 0) return;
-
-    const reordered = [...sections];
-    const [moved] = reordered.splice(from, 1);
-    reordered.splice(to, 0, moved);
-    const results = await Promise.all(reordered.map((s, idx) =>
-      notesDb.from('notes_sections').update({ sort_order: idx + 1 }).eq('id', s.id)
-    ));
-    setDraggedSectionId(null);
-    if (results.some((r) => r.error)) { toast.error('Could not reorder sections'); return; }
-    toast.success('Section moved');
-    load();
-  };
-
   if (missing) return <SetupNotice onRetry={load} />;
 
   return (
@@ -131,35 +96,19 @@ const HubIndex = ({ isAdmin }: { isAdmin: boolean }) => {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sections.map((s, index) => (
-            <div
-              key={s.id}
-              draggable={isAdmin}
-              onDragStart={() => isAdmin && setDraggedSectionId(s.id)}
-              onDragOver={(e) => { if (isAdmin) e.preventDefault(); }}
-              onDrop={() => isAdmin && dropSection(s.id)}
-              onDragEnd={() => setDraggedSectionId(null)}
-              className={`relative group rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-xl hover:-translate-y-1 transition-all ${isAdmin ? 'cursor-grab active:cursor-grabbing' : ''}`}
-            >
-              {isAdmin && (
-                <div className="absolute right-3 top-3 z-10 hidden group-hover:flex items-center rounded-lg border border-slate-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm">
-                  <button type="button" title="Move up" disabled={index === 0} onClick={(e) => { e.preventDefault(); moveSection(s, -1); }} className="p-1.5 text-slate-500 hover:text-blue-600 disabled:opacity-30"><ArrowUp size={14} /></button>
-                  <button type="button" title="Move down" disabled={index === sections.length - 1} onClick={(e) => { e.preventDefault(); moveSection(s, 1); }} className="p-1.5 text-slate-500 hover:text-blue-600 disabled:opacity-30"><ArrowDown size={14} /></button>
-                </div>
-              )}
-              <Link to={`/notes/${s.slug}`} className="block p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300"><SectionIcon name={s.icon} /></span>
-                  {!s.is_published && <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">Draft</span>}
-                </div>
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-1">{s.title}</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">{s.description || 'Notes coming soon.'}</p>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-slate-500 dark:text-slate-400">{counts[s.id] ?? 0} topics</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:gap-2 transition-all">Open <ArrowRight size={14} /></span>
-                </div>
-              </Link>
-            </div>
+          {sections.map((s) => (
+            <Link key={s.id} to={`/notes/${s.slug}`} className="group rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 hover:shadow-xl hover:-translate-y-1 transition-all">
+              <div className="flex items-center justify-between mb-4">
+                <span className="p-3 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300"><SectionIcon name={s.icon} /></span>
+                {!s.is_published && <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">Draft</span>}
+              </div>
+              <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-1">{s.title}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">{s.description || 'Notes coming soon.'}</p>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-slate-500 dark:text-slate-400">{counts[s.id] ?? 0} topics</span>
+                <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 group-hover:gap-2 transition-all">Open <ArrowRight size={14} /></span>
+              </div>
+            </Link>
           ))}
           {isAdmin && (
             <button onClick={addSection} className="rounded-2xl border-2 border-dashed border-slate-300 dark:border-gray-600 p-6 text-slate-500 dark:text-slate-400 hover:border-blue-500 hover:text-blue-600 flex flex-col items-center justify-center gap-2 min-h-[10rem]">
@@ -261,20 +210,13 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
     const i = siblings.findIndex((s) => s.id === node.id);
     const other = siblings[i + dir];
     if (!other) return;
-    const updates = siblings.map((s, idx) => ({ id: s.id, sort_order: idx + 1 }));
-    [updates[i], updates[i + dir]] = [updates[i + dir], updates[i]];
+    // Swap using distinct values so equal sort orders still reorder correctly.
+    const a = i + dir, b = i;
+    const updates = siblings.map((s, idx) => ({ id: s.id, sort_order: idx }));
+    updates[a].sort_order = b; updates[b].sort_order = a;
     const results = await Promise.all(updates.map((u) => notesDb.from('notes_nodes').update({ sort_order: u.sort_order }).eq('id', u.id)));
     if (results.some((r) => r.error)) toast.error('Reorder failed');
     reloadNodes();
-  };
-
-  const toggleImportant = async (node: TreeNode) => {
-    const next = !node.is_important;
-    const { error } = await notesDb.from('notes_nodes').update({ is_important: next }).eq('id', node.id);
-    if (error) { toast.error('Could not update important status'); return; }
-    toast.success(next ? 'Marked as important' : 'Removed from important');
-    reloadNodes();
-    if (detail?.id === node.id) setDetail({ ...detail, is_important: next });
   };
 
   const deleteNode = async (node: TreeNode) => {
@@ -337,7 +279,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
         <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search topics" aria-label="Search topics" className={`${field} pl-8`} />
       </div>
-      <NoteTree tree={tree} selectedId={selectedId} done={done} query={query} isAdmin={isAdmin} onSelect={select} onAdd={addNode} onMove={moveNode} onDelete={deleteNode} onToggleImportant={toggleImportant} />
+      <NoteTree tree={tree} selectedId={selectedId} done={done} query={query} isAdmin={isAdmin} onSelect={select} onAdd={addNode} onMove={moveNode} onDelete={deleteNode} />
     </div>
   );
 
@@ -412,10 +354,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {tree.map((n) => (
                     <button key={n.id} onClick={() => select(n.id)} className="text-left rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 hover:shadow-md transition-shadow">
-                      <div className="font-semibold text-slate-800 dark:text-white flex items-center gap-2">
-                        {n.is_important && <Star size={14} className="shrink-0 fill-amber-400 text-amber-500" />}
-                        <span className="truncate">{n.title}</span>
-                      </div>
+                      <div className="font-semibold text-slate-800 dark:text-white">{n.title}</div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">{n.children.length ? `${descendantCount(n)} sub-topics` : 'Topic'}</div>
                     </button>
                   ))}
@@ -440,10 +379,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
               ) : (
                 <>
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      {detail.is_important && <Star size={20} className="shrink-0 fill-amber-400 text-amber-500" aria-label="Important" />}
-                      {detail.title}
-                    </h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{detail.title}</h2>
                     <div className="flex gap-2">
                       <button onClick={() => toggleDone(detail.id)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border ${done.has(detail.id) ? 'bg-emerald-50 dark:bg-emerald-900/30 border-emerald-300 text-emerald-700 dark:text-emerald-300' : 'border-gray-300 dark:border-gray-600 text-slate-700 dark:text-slate-200'}`}>
                         {done.has(detail.id) ? <CheckCircle2 size={16} /> : <Circle size={16} />} {done.has(detail.id) ? 'Done' : 'Mark as done'}

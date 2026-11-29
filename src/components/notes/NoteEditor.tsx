@@ -26,7 +26,6 @@ const NoteEditor = ({ node, onSaved, onCancel }: Props) => {
   const [content, setContent] = useState(node.content);
   const [media, setMedia] = useState<MediaItem[]>(node.media ?? []);
   const [published, setPublished] = useState(node.is_published);
-  const [important, setImportant] = useState(node.is_important);
   const [preview, setPreview] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -64,7 +63,7 @@ const NoteEditor = ({ node, onSaved, onCancel }: Props) => {
     if (bad) { toast.error('Every resource needs a full link starting with http:// or https://'); return; }
     setSaving(true);
     const { error } = await notesDb.from('notes_nodes').update({
-      title: title.trim(), content, media: media.map((m) => ({ ...m, url: m.url.trim() })), is_published: published, is_important: important,
+      title: title.trim(), content, media: media.map((m) => ({ ...m, url: m.url.trim() })), is_published: published,
     }).eq('id', node.id);
     setSaving(false);
     if (error) { toast.error(`Save failed: ${error.message}`); return; }
@@ -79,10 +78,6 @@ const NoteEditor = ({ node, onSaved, onCancel }: Props) => {
         <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
           <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
           Published
-        </label>
-        <label className="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-          <input type="checkbox" checked={important} onChange={(e) => setImportant(e.target.checked)} />
-          Important
         </label>
       </div>
 
