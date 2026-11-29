@@ -1,5 +1,5 @@
 -- Complete DSA Pattern hierarchy: 20 categories with patterns and sub-pattern leaves.
--- Safe, idempotent, and hierarchy-preserving. New leaves are draft with empty content.
+-- Safe, idempotent, and hierarchy-preserving. New leaves are published with empty content.
 -- Existing IDs, notes, media and relationships are not modified unless an existing category title is an alias.
 
 alter table public.notes_nodes add column if not exists is_important boolean not null default false;
