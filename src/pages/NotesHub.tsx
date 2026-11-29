@@ -265,7 +265,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
     [updates[i], updates[i + dir]] = [updates[i + dir], updates[i]];
     const results = await Promise.all(updates.map((u) => notesDb.from('notes_nodes').update({ sort_order: u.sort_order }).eq('id', u.id)));
     if (results.some((r) => r.error)) toast.error('Reorder failed');
-    reloadNodes();
+    await reloadNodes();
   };
 
   const toggleImportant = async (node: TreeNode) => {
@@ -273,7 +273,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
     const { error } = await notesDb.from('notes_nodes').update({ is_important: next }).eq('id', node.id);
     if (error) { toast.error('Could not update important status'); return; }
     toast.success(next ? 'Marked as important' : 'Removed from important');
-    reloadNodes();
+    await reloadNodes();
     if (detail?.id === node.id) setDetail({ ...detail, is_important: next });
   };
 
@@ -285,7 +285,7 @@ const SectionView = ({ slug, isAdmin }: { slug: string; isAdmin: boolean }) => {
     if (error) { toast.error('Delete failed'); return; }
     toast.success('Deleted');
     if (selectedId && (selectedId === node.id || flatten(node.children).some((c) => c.id === selectedId))) setParams({});
-    reloadNodes();
+    await reloadNodes();
   };
 
   const saveSection = async (e: React.FormEvent<HTMLFormElement>) => {
