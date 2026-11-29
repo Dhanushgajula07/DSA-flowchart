@@ -76,53 +76,53 @@ insert into dsa_desired (parent_title, title, sort_order, phase) values
 
 do $$
 declare
-  section_id uuid;
+  v_section_id uuid;
   desired record;
-  parent_id uuid;
-  existing_id uuid;
+  v_parent_id uuid;
+  v_existing_id uuid;
   placeholder text;
 begin
-  select id into section_id
+  select id into v_section_id
   from public.notes_sections
   where slug = 'dsa-patterns';
 
-  if section_id is null then
+  if v_section_id is null then
     raise exception 'DSA Patterns section not found';
   end if;
 
   for desired in select * from dsa_desired order by phase, sort_order, title loop
-    parent_id := null;
+    v_parent_id := null;
 
     if desired.parent_title is not null then
-      select n.id into parent_id
+      select n.id into v_parent_id
       from public.notes_nodes n
-      where n.section_id = section_id
+      where n.section_id = v_section_id
         and n.parent_id is null
         and lower(btrim(n.title)) = lower(btrim(desired.parent_title))
       limit 1;
 
-      if parent_id is null then
-        select n.id into parent_id
+      if v_parent_id is null then
+        select n.id into v_parent_id
         from public.notes_nodes n
-        where n.section_id = section_id
+        where n.section_id = v_section_id
           and n.parent_id is not null
           and lower(btrim(n.title)) = lower(btrim(desired.parent_title))
         limit 1;
       end if;
 
-      if parent_id is null then
+      if v_parent_id is null then
         raise exception 'DSA curriculum parent not found: %', desired.parent_title;
       end if;
     end if;
 
-    select n.id into existing_id
+    select n.id into v_existing_id
     from public.notes_nodes n
-    where n.section_id = section_id
-      and (n.parent_id = parent_id or (n.parent_id is null and parent_id is null))
+    where n.section_id = v_section_id
+      and (n.parent_id = v_parent_id or (n.parent_id is null and v_parent_id is null))
       and lower(btrim(n.title)) = lower(btrim(desired.title))
     limit 1;
 
-    if existing_id is null then
+    if v_existing_id is null then
       placeholder :=
         '# ' || desired.title || E'\n\n'
         || '## Definition' || E'\n\n[Admin input required: add the formal definition.]' || E'\n\n'
@@ -139,7 +139,7 @@ begin
       insert into public.notes_nodes (
         section_id, parent_id, title, content, media, sort_order, is_published, is_important
       ) values (
-        section_id, parent_id, desired.title, placeholder, '[]'::jsonb,
+        v_section_id, v_parent_id, desired.title, placeholder, '[]'::jsonb,
         desired.sort_order, true, false
       );
     end if;
