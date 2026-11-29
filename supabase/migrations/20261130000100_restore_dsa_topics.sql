@@ -5,6 +5,24 @@
 alter table public.notes_nodes
   add column if not exists is_important boolean not null default false;
 
+-- Remove accidental placeholder headings that were created as top-level DSA topics.
+delete from public.notes_nodes
+where section_id = 'c13396cf-d952-441a-8dae-09298471641d'
+  and parent_id is null
+  and title in (
+    'For every sub-pattern, maintain these sections:',
+    'Section What to maintain',
+    'Concept Explanation of the pattern',
+    'Recognition When should I use it?',
+    'Approach Step-by-step intuition',
+    'Template Reusable code template',
+    'Complexity Time and space',
+    'Problems Easy, Medium, Hard',
+    'Variations Different ways the pattern appears',
+    'Mistakes Common mistakes and edge cases',
+    'Most importantly, add a Pattern Recognition section.'
+  );
+
 insert into public.notes_sections (id, slug, title, description, icon, sort_order)
 values ('c13396cf-d952-441a-8dae-09298471641d', 'dsa-patterns', 'DSA Patterns', 'A pattern-by-pattern map of data structures and algorithms: two pointers, sliding window, DP, graphs and more.', 'brain', 1)
 on conflict (id) do update set
