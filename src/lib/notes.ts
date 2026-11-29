@@ -23,6 +23,7 @@ export interface NoteNode {
   title: string;
   sort_order: number;
   is_published: boolean;
+  is_important: boolean;
   updated_at: string;
 }
 
@@ -33,7 +34,7 @@ export interface NoteDetail extends NoteNode {
 
 export interface TreeNode extends NoteNode { children: TreeNode[] }
 
-export const NODE_LIST_COLUMNS = 'id, section_id, parent_id, title, sort_order, is_published, updated_at';
+export const NODE_LIST_COLUMNS = 'id, section_id, parent_id, title, sort_order, is_published, is_important, updated_at';
 
 export const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
